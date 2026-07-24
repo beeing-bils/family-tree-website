@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Tree</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="auth-view" class="view">
+  <div class="auth-card">
+    <h1 class="brand">Family Tree</h1>
+
+    <form id="login-form" class="auth-form">
+      <h2>Log In</h2>
+      <p id="login-error" class="error-message hidden"></p>
+      <label for="login-email">Email</label>
+      <input type="email" id="login-email" autocomplete="username" required>
+      <label for="login-password">Password</label>
+      <input type="password" id="login-password" autocomplete="current-password" required>
+      <button type="submit" class="btn btn-primary">Log In</button>
+      <p class="switch-link">No account? <a href="#" id="show-signup-link">Sign up</a></p>
+    </form>
+
+    <form id="signup-form" class="auth-form hidden">
+      <h2>Sign Up</h2>
+      <p id="signup-error" class="error-message hidden"></p>
+      <label for="signup-email">Email</label>
+      <input type="email" id="signup-email" autocomplete="username" required>
+      <label for="signup-password">Password</label>
+      <input type="password" id="signup-password" autocomplete="new-password" required>
+      <p class="hint">8+ characters, with uppercase, lowercase, and a number.</p>
+      <button type="submit" class="btn btn-primary">Sign Up</button>
+      <p class="switch-link">Have an account? <a href="#" id="show-login-link">Log in</a></p>
+    </form>
+  </div>
+</div>
+
+<div id="tree-view" class="view hidden">
+  <header class="tree-header">
+    <h1 class="brand">Family Tree</h1>
+    <div class="tree-header-right">
+      <span id="user-email" class="user-email"></span>
+      <button id="logout-btn" class="btn btn-ghost">Log Out</button>
+    </div>
+  </header>
+
+  <p id="tree-error" class="error-message hidden"></p>
+
+  <div class="toolbar">
+    <button type="button" id="add-person-btn" class="btn btn-primary">+ Add Person</button>
+    <span id="save-status" class="save-status"></span>
+  </div>
+
+  <div id="tree-canvas-container" class="tree-canvas-container">
+    <svg id="tree-svg">
+      <g id="tree-viewport"></g>
+    </svg>
+    <p id="tree-empty-state" class="empty-state hidden">No family members yet. Click &ldquo;+ Add Person&rdquo; to get started.</p>
+  </div>
+
+  <aside id="detail-panel" class="detail-panel hidden">
+    <button type="button" id="detail-close" class="detail-close" aria-label="Close">&times;</button>
+    <div id="detail-panel-content"></div>
+  </aside>
+</div>
+
+<div id="add-person-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <h2>Add Person</h2>
+    <p id="add-person-error" class="error-message hidden"></p>
+    <form id="add-person-form">
+      <label for="person-name">Name</label>
+      <input type="text" id="person-name" required>
+
+      <label for="person-photo">Photo</label>
+      <input type="file" id="person-photo" accept="image/*">
+      <div id="photo-preview-wrap" class="photo-preview-wrap hidden">
+        <img id="photo-preview" alt="Photo preview">
+        <button type="button" id="photo-remove-btn" class="photo-remove-btn" aria-label="Remove photo">&times;</button>
+      </div>
+
+      <label for="person-gender">Gender</label>
+      <select id="person-gender">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label for="person-born">Birth Year</label>
+      <input type="number" id="person-born" placeholder="Optional">
+
+      <label for="person-relationship">Relationship</label>
+      <select id="person-relationship">
+        <option value="root">No relation yet</option>
+        <option value="child">Child of...</option>
+        <option value="partner">Partner of...</option>
+      </select>
+
+      <div id="child-of-fields" class="conditional-fields hidden">
+        <label for="parent1-select">Parent 1</label>
+        <select id="parent1-select"></select>
+        <label for="parent2-select">Parent 2</label>
+        <select id="parent2-select"></select>
+      </div>
+
+      <div id="partner-of-fields" class="conditional-fields hidden">
+        <label for="partner-select">Partner</label>
+        <select id="partner-select"></select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="cancel-add-person" class="btn btn-ghost">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Person</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
